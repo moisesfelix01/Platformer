@@ -5,7 +5,7 @@ public class TimeController : MonoBehaviour
 {
     public TextMeshProUGUI timeText;
 
-    float timeLeft = 500f;
+    float timeLeft = 100f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,5 +18,9 @@ public class TimeController : MonoBehaviour
     {
         timeLeft -= Time.deltaTime;
         timeText.text = $"TIME\n{((int)timeLeft).ToString()}";
+        if(timeLeft <= 0)
+        {
+            Debug.Log("Game over, times up!");
+        }
     }
 }

@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class LevelController : MonoBehaviour
+public class GameManager : MonoBehaviour
 {
 
     public Camera mainCamera;
@@ -11,6 +11,8 @@ public class LevelController : MonoBehaviour
     public Transform debugSphere;
     public int coinCount = 0;
     public TextMeshProUGUI coinDisplay;
+    public int playerPoints = 0;
+    public TextMeshProUGUI pointDisplay;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -68,5 +70,34 @@ public class LevelController : MonoBehaviour
                 }
             }
         }
+    }
+
+    public void CharacterCollision(GameObject _object)
+    {
+        //Grab collider information and take appropriate action
+                if (_object.CompareTag("Brick"))
+                {
+                    Debug.Log("Brick hit");
+                    playerPoints += 100;
+                    pointDisplay.SetText($"Mario\n{playerPoints}");
+                    Destroy(_object);
+                }
+                if (_object.CompareTag("Question Box"))
+                {
+                    Debug.Log("Question hit");
+                    coinCount++;
+                    playerPoints += 100;
+                    coinDisplay.SetText($"x{coinCount}");
+                    pointDisplay.SetText($"Mario\n{playerPoints}");
+                }
+                if (_object.CompareTag("Chest"))
+                {
+                    Debug.Log("Big WIN!");
+                    Destroy(_object);
+                }
+                if (_object.CompareTag("Lava"))
+                {
+                    Debug.Log("Lava Bad, life lost");
+                }
     }
 }

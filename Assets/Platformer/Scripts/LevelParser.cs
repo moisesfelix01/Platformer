@@ -39,6 +39,8 @@ public class LevelParser : MonoBehaviour
     public GameObject brickPrefab;
     public GameObject questionBoxPrefab;
     public GameObject stonePrefab;
+    public GameObject lavaPrefab;
+    public GameObject chestPrefab;
 
     void Start()
     {
@@ -106,6 +108,22 @@ public class LevelParser : MonoBehaviour
                     Vector3 newPosition = new Vector3(columnIndex + 0.5f, row + 0.5f, 0);
                     Transform questionBoxInstance = Instantiate(questionBoxPrefab, levelRoot).transform;
                     questionBoxInstance.position = newPosition;    
+                }
+
+                //Lava Prefab
+                if(currentChar == 'l')
+                {
+                    Vector3 newPosition = new Vector3(columnIndex + 0.5f, row + 0.5f, 0);
+                    Transform lavaInstance = Instantiate(lavaPrefab, levelRoot).transform;
+                    lavaInstance.position = newPosition;    
+                }
+
+                //Chest Prefab
+                if(currentChar == 'c')
+                {
+                    Vector3 newPosition = new Vector3(columnIndex + 0.5f, row + 0.5f, 0);
+                    Transform chestInstance = Instantiate(chestPrefab, levelRoot).transform;
+                    chestInstance.position = newPosition;    
                 }
                 
 

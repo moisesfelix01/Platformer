@@ -14,17 +14,24 @@ public class CharacterDriver : MonoBehaviour
     public float apexHeight = 4.5f;
     public float apexTime = 0.5f;
 
+    [SerializeField] private GameManager manager;
+
+    public Animator _animator;
     Vector2 _velocity;
     CharacterController _controller; //"_" convention
 
     Quaternion facingRight;
     Quaternion facingLeft;
 
+    void Awake()
+    {
+        _animator = GetComponent<Animator>();
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        facingRight = Quaternion.identity;
-        facingLeft = Quaternion.Euler(0f,180f,0f);
+        facingRight = Quaternion.Euler(0f,90f,0f);
+        facingLeft = Quaternion.Euler(0f,270f,0f);
         _controller = GetComponent<CharacterController>();
     }
 
@@ -34,6 +41,7 @@ public class CharacterDriver : MonoBehaviour
         //Get direction of keyboard pressed
         float direction = 0f;
         float gravityModifier = 1f;
+//Keyboard Input
         if (Keyboard.current.dKey.isPressed)
         {
             direction += 1f;
@@ -72,6 +80,17 @@ public class CharacterDriver : MonoBehaviour
         }
         else
         {
+//even if not grounded, direction change in the air 
+            if(direction != 0){
+                if(Mathf.Sign(direction) != Mathf.Sign(_velocity.x))
+                {
+                     _velocity.x = 0f;
+                }
+                _velocity.x += direction * groundAcceleration * Time.deltaTime;
+                _velocity.x = Mathf.Clamp(_velocity.x, -walkSpeed, walkSpeed);
+
+                transform.rotation = (direction > 0f) ? facingRight : facingLeft;
+            }
             if (!jumpHeld)
             {
                 gravityModifier = 2f;
@@ -101,5 +120,15 @@ public class CharacterDriver : MonoBehaviour
         }
 
         //Debug.Log($"Grounded: {_controller.isGrounded}");
+//Update animation parameters to transition between animations
+        _animator.SetFloat("Speed", Mathf.Abs(_velocity.x));
+        _animator.SetBool("Grounded", _controller.isGrounded);
+    }
+
+    //Since using Character Controller, this detects collision and gets reference to object collided with
+    public void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if(!hit.gameObject.CompareTag("Rock"))
+        manager.CharacterCollision(hit.gameObject);
     }
 }

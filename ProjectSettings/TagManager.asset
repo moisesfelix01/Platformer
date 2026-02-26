@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Brick
   - Question Box
+  - Lava
+  - Chest
+  - Rock
   layers:
   - Default
   - TransparentFX
